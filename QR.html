@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thông điệp bí mật</title>
+
+<style>
+
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+}
+
+video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    object-fit:cover;
+    display:none;
+}
+
+#message{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    font-size:40px;
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+    <img src="qrcode_320638185_843cedc19999088d8d427fd17242f2c4.png" width="200">
+
+<video id="vid" autoplay muted controls>
+<source src="bandicam 2026-03-13 15-51-36-841.mp4" type="video/mp4">
+</video>
+
+<div id="message">
+Thông điệp đặc biệt
+</div>
+
+<script>
+
+let v = document.getElementById("vid");
+
+setTimeout(function(){
+    v.style.display = "block";
+    v.play();
+},3000);
+
+v.onended = function(){
+    document.getElementById("message").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
